@@ -6,6 +6,8 @@ categories: [Laboratorio]
 tags: [java, web]
 ---
 
+# PortSwigger Lab: Developing a Custom Gadget Chain for Java Deserialization
+
 > **Categoría:** Insecure Deserialization  
 > **Dificultad:** Expert  
 > **Vulnerabilidad:** Java Object Injection / Custom Gadget Chain / SQLInjection
