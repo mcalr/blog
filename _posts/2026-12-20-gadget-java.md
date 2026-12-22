@@ -22,10 +22,10 @@ Para construir la cadena fue necesario analizar cómo interactúan las distintas
 ## Identificación
 
 Nos loggeamos con el usuario `wiener` y la contraseña `peter` que nos da el laboratorio.  Dentro de `Target`, revisamos los archivos del servidor web y vemos que hay uno llamado `AccessToken.java` dentro de una carpeta llamada `backup`. 
-![Ficheros del Target](images/java/target.PNG)
+![Ficheros del Target](/assets/img/gadget-java/target.PNG)
 
 Mandamos la petición interceptada al Repeater, y revisamos el código de `AccessToken.java`. Se trata de un código que serializa un usuario. Buscamos dentro de `backup` algún archivo más, y nos encontramos con otro llamado `ProductTemplate.java`, el cual parece serializar objetos `ProductTemplate`. 
-![Árbol de ficheros](/images/java/repeater.PNG)
+![Árbol de ficheros](/assets/img/gadget-java/repeater.PNG)
 ## Análisis
 
 La clase ProductTemplate es la siguiente:
@@ -126,20 +126,20 @@ Probamos con un payload simple:
 'UNION SELECT NULL, NULL --
 ```
 Codificamos los caracteres especiales a URL, y cambiamos nuestra cookie de usuario por el payload a través del navegador:
-![](images/java/union.PNG)
+![](/assets/img/gadget-java/union.PNG)
 
 ## Explotación
 Como hemos visto que la aplicación es vulnerable a SQL Injection mediante un objeto serializado, primero necesitaremos encontrar el número de columnas que tiene la consulta. Probamos a hacer `UNION` con varios `NULL`, hasta que el error cambie. Cuando insertamos ocho `NULL`:
-![Cast Exception](images/java/cast-exception.PNG)
+![Cast Exception](/assets/img/gadget-java/cast-exception.PNG)
 
 Ahora solo falta comprobar cuál es la columna que nos devolverá la contraseña. Probamos a cambiar cada `NULL` por un string. Las columnas 4, 5 y 7 son numéricas y devuelven el string marcado como un error, pero si ponemos `password` no nos devuelve nada. Probamos a hacer un cast en una de ellas:
 ```text
 rO0ABXNyACNkYXRhLnByb2R1Y3RjYXRhbG9nLlByb2R1Y3RUZW1wbGF0ZQAAAAAAAAABAgABTAACaWR0ABJMamF2YS9sYW5nL1N0cmluZzt4cHQAXidVTklPTiBTRUxFQ1QgTlVMTCwgTlVMTCwgTlVMTCwgQ0FTVChwYXNzd29yZCBBUyBudW1lcmljKSwgTlVMTCwgTlVMTCwgTlVMTCwgTlVMTCBGUk9NIFVTRVJTLS0%3D
 ```
-![Contraseña del administrador](images/java/password.PNG)
+![Contraseña del administrador](/assets/img/gadget-java/password.PNG)
 
 Nos loggeamos siendo administrador, y borramos el usuario:
-![Laboratorio resuelto](images/java/solved.PNG)
+![Laboratorio resuelto](/assets/img/gadget-java/solved.PNG)
 
 ## Conclusiones
 
