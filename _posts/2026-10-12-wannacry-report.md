@@ -1,11 +1,9 @@
 ---
-title: "Wannacry"
+title: "Wannacry Ransomware"
 date: 2026-12-20 18:00:00 +0100
 categories: [Reversing, Malware]
 tags: [SAST, DAST]
 ---
-
-# WannaCry Ransomware
 
 - **Tipo de ejercicio:** Análisis estático y dinámico de malware (entorno de laboratorio controlado)
 - **Muestra analizada:** `lhdfrgui.exe` (identificada como variante de WannaCry)
