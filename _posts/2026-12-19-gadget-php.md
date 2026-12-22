@@ -1,11 +1,9 @@
 ---
-title: "Developing a Custom Gadget Chain for PHP Deserialization"
+title: "PortSwigger Lab: Developing a Custom Gadget Chain for PHP Deserialization"
 date: 2026-12-19 18:00:00 +0100
 categories: [Laboratorio]
 tags: [php, web]
 ---
-
-# PortSwigger Lab: Developing a Custom Gadget Chain for PHP Deserialization
 
 > **Categoría:** Insecure Deserialization  
 > **Dificultad:** Expert  
