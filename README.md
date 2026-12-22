@@ -1,4 +1,6 @@
-Notas técnicas sobre seguridad informática: CTFs, reversing, análisis de malware y laboratorios.
+# Blog de ciberseguridad
+
+CTFs, reversing, análisis de malware y laboratorios.
 
 Cada entrada recorre el proceso completo: el planteamiento, las herramientas, el razonamiento detrás de cada paso y las conclusiones, incluidos los rabbitholes.
 
