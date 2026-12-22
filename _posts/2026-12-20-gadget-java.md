@@ -1,5 +1,10 @@
 
-# PortSwigger Lab: Developing a Custom Gadget Chain for Java Deserialization
+---
+title: "PortSwigger Lab: Developing a Custom Gadget Chain for Java Deserialization"
+date: 2026-12-20 18:00:00 +0100
+categories: [Laboratorio]
+tags: [java, web]
+---
 
 > **Categoría:** Insecure Deserialization  
 > **Dificultad:** Expert  
